@@ -125,7 +125,7 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
 .modal-sheet{background:var(--surface);border-radius:20px 20px 0 0;width:100%;max-width:480px;padding:20px 16px 40px;max-height:90vh;overflow-y:auto;}
 .modal-title{font-size:15px;font-weight:900;text-align:center;margin-bottom:16px;}
 .cam-wrap{position:relative;width:100%;background:#000;border-radius:12px;overflow:hidden;margin-bottom:10px;}
-.cam-wrap video{display:block;width:100%;max-height:260px;object-fit:cover;}
+.cam-wrap video{display:block;width:100%;max-height:320px;object-fit:cover;}
 .scan-line{position:absolute;left:5%;right:5%;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);animation:sl 1.6s ease-in-out infinite;z-index:3;}
 @keyframes sl{0%{top:10%;}50%{top:85%;}100%{top:10%;}}
 .sc{position:absolute;width:22px;height:22px;border-color:var(--accent);border-style:solid;z-index:3;}
@@ -280,7 +280,7 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
   <div class="settings-card">
     <div class="settings-title">ℹ️ 系統資訊</div>
     <div style="font-size:12px;color:var(--text2);line-height:2.4">
-      <div>版本：v12.8.0（修復第二次掃描）</div>
+      <div>版本：v12.9.0（低解析度+大畫面提升識別率）</div>
       <div>目前模式：<span id="currentModeLabel" style="color:var(--accent)">-</span></div>
       <div>掃描引擎：<span id="scanEngineLabel" style="color:var(--accent)">載入中...</span></div>
       <div>Firebase：<span id="fbStatus" style="color:var(--accent)">檢查中...</span></div>
@@ -646,7 +646,7 @@ function startZXingScan(purpose) {
   var video = document.getElementById('camVideo');
 
   zxingReader.decodeFromConstraints(
-    { audio:false, video:{ facingMode:'environment', width:{ideal:1280}, height:{ideal:720} } },
+    { audio:false, video:{ facingMode:'environment', width:{ideal:640}, height:{ideal:480} } },
     video,
     function(result, err) {
       if (!camScanActive || camDone) return;
