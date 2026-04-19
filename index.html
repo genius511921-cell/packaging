@@ -280,7 +280,7 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
   <div class="settings-card">
     <div class="settings-title">ℹ️ 系統資訊</div>
     <div style="font-size:12px;color:var(--text2);line-height:2.4">
-      <div>版本：v12.7.0（回歸最簡單版）</div>
+      <div>版本：v12.8.0（修復第二次掃描）</div>
       <div>目前模式：<span id="currentModeLabel" style="color:var(--accent)">-</span></div>
       <div>掃描引擎：<span id="scanEngineLabel" style="color:var(--accent)">載入中...</span></div>
       <div>Firebase：<span id="fbStatus" style="color:var(--accent)">檢查中...</span></div>
@@ -603,21 +603,28 @@ function openCamModal(purpose) {
   document.getElementById('camWrap').style.display = 'block';
   document.getElementById('camModal').style.display = 'flex';
 
-  // ★ 每次開相機都重新建立 ZXing reader
+  // ★ 每次開相機都重新建立 ZXing reader，加延遲確保完全重置
   zxingReader  = null;
   zxingReader2 = null;
-  initZXing();
-  startZXingScan(purpose);
+  setTimeout(function(){
+    initZXing();
+    startZXingScan(purpose);
+  }, 300);
 }
 
 function closeCamModal() {
   camScanActive = false;
   camDone = true;
+  // 先停止 reader
   if (zxingReader)  { try { zxingReader.reset();  } catch(e){} zxingReader  = null; }
   if (zxingReader2) { try { zxingReader2.reset(); } catch(e){} zxingReader2 = null; }
-  if (camStream) { camStream.getTracks().forEach(function(t){ t.stop(); }); camStream = null; }
+  // 再停止 stream
+  if (camStream) {
+    camStream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} });
+    camStream = null;
+  }
   var v = document.getElementById('camVideo');
-  try { v.pause(); v.srcObject = null; } catch(e){}
+  try { v.pause(); v.srcObject = null; v.load(); } catch(e){}
   document.getElementById('camModal').style.display = 'none';
   setTimeout(function(){ focusUsbInput(); }, 300);
 }
