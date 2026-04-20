@@ -230,6 +230,11 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
     <div class="card">
       <div class="card-header"><div class="badge-1">1&amp;2</div>掃描面單條碼</div>
       <div class="card-body">
+        <!-- 輸入法警示 -->
+        <div id="imeWarning" style="display:none;background:rgba(255,68,85,.12);border:2px solid var(--danger);border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:14px;font-weight:700;color:var(--danger);text-align:center;">
+          ⚠️ 請切換為英文輸入法！<br>
+          <span style="font-size:11px;font-weight:400;color:var(--text2)">按 Shift 或切換輸入法後再掃描</span>
+        </div>
         <div class="usb-input-wrap" id="usbInputWrap">
           <div class="focus-badge">✅ 等待掃描中</div>
           <input class="big-input" id="usbInput" type="text"
@@ -280,7 +285,7 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
   <div class="settings-card">
     <div class="settings-title">ℹ️ 系統資訊</div>
     <div style="font-size:12px;color:var(--text2);line-height:2.4">
-      <div>版本：v13.3.0（完成後留在掃描頁）</div>
+      <div>版本：v13.5.0（中文輸入法防護）</div>
       <div>目前模式：<span id="currentModeLabel" style="color:var(--accent)">-</span></div>
       <div>掃描引擎：<span id="scanEngineLabel" style="color:var(--accent)">載入中...</span></div>
       <div>Firebase：<span id="fbStatus" style="color:var(--accent)">檢查中...</span></div>
@@ -524,19 +529,59 @@ function onUsbBlur() {
   }, 500);
 }
 
-// USB 1秒自動送出
+// USB 1秒自動送出 + 中文輸入法偵測
 document.addEventListener('DOMContentLoaded', function() {
   var el = document.getElementById('usbInput');
-  if (el) {
-    el.addEventListener('input', function() {
-      var val = this.value.trim();
-      if (!val) { clearUsbTimer(); return; }
+  if (!el) return;
+
+  // compositionstart：輸入法開始組字（確定是中文輸入法啟動）
+  el.addEventListener('compositionstart', function() {
+    clearUsbTimer();
+    hideAutoBar();
+    el.value = '';
+    showImeWarning();
+  });
+
+  // compositionend：輸入法結束組字，清除組字內容
+  el.addEventListener('compositionend', function() {
+    el.value = '';
+  });
+
+  // input：一般輸入偵測
+  el.addEventListener('input', function() {
+    var val = this.value;
+
+    // 偵測中文/全形字元
+    var hasChinese = /[\u4e00-\u9fff\u3400-\u4dbf\uff00-\uffef\u3000-\u303f\u2e80-\u2eff]/.test(val);
+    if (hasChinese) {
+      el.value = '';
       clearUsbTimer();
-      showAutoBar();
-      usbAutoTimer = setTimeout(function(){ hideAutoBar(); triggerUsbNow(); }, 1000);
-    });
-  }
+      hideAutoBar();
+      showImeWarning();
+      return;
+    }
+
+    // 正常條碼輸入
+    hideImeWarning();
+    var trimmed = val.trim();
+    if (!trimmed) { clearUsbTimer(); return; }
+    clearUsbTimer();
+    showAutoBar();
+    usbAutoTimer = setTimeout(function(){ hideAutoBar(); triggerUsbNow(); }, 1000);
+  });
 });
+
+var imeWarnTimer = null;
+function showImeWarning() {
+  var el = document.getElementById('imeWarning');
+  if (el) el.style.display = 'block';
+  clearTimeout(imeWarnTimer);
+  imeWarnTimer = setTimeout(hideImeWarning, 5000);
+}
+function hideImeWarning() {
+  var el = document.getElementById('imeWarning');
+  if (el) el.style.display = 'none';
+}
 function triggerUsbNow() {
   clearUsbTimer(); hideAutoBar();
   if (!currentStaff) { showStatus('⚠️ 請先完成步驟 0 登錄員工','error'); return; }
@@ -799,8 +844,8 @@ function forceFinishPkg() {
   var no = currentSession.trackingNo;
   finishPkg(no);
   document.getElementById('overrideInput').value = '';
-  setHint('第一次掃 → 開始計時 ／ 同條碼再掃（≥30秒）→ 完成');
-  switchTab('records');
+  setHint('✅ 完成！可繼續掃下一件');
+  setTimeout(function(){ focusUsbInput(); }, 300);
 }
 
 // 覆蓋條碼：用正確條碼取代目前卡住的條碼，繼續計時
