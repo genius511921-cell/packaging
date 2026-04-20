@@ -280,7 +280,7 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
   <div class="settings-card">
     <div class="settings-title">ℹ️ 系統資訊</div>
     <div style="font-size:12px;color:var(--text2);line-height:2.4">
-      <div>版本：v12.9.0（低解析度+大畫面提升識別率）</div>
+      <div>版本：v13.1.0（相機自動重試，不強制跳手動）</div>
       <div>目前模式：<span id="currentModeLabel" style="color:var(--accent)">-</span></div>
       <div>掃描引擎：<span id="scanEngineLabel" style="color:var(--accent)">載入中...</span></div>
       <div>Firebase：<span id="fbStatus" style="color:var(--accent)">檢查中...</span></div>
@@ -438,6 +438,7 @@ function initZXing() {
   try {
     if (window.ZXing) {
       var hints = new Map();
+      // 只讀一維條碼，不讀 QR Code / Data Matrix 等二維碼
       hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [
         ZXing.BarcodeFormat.CODE_128,
         ZXing.BarcodeFormat.CODE_39,
@@ -450,14 +451,12 @@ function initZXing() {
         ZXing.BarcodeFormat.CODABAR
       ]);
       hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
-      // ★ 允許反色掃描（有色背景條碼）
-      hints.set(ZXing.DecodeHintType.ALSO_INVERTED, true);
       zxingReader = new ZXing.BrowserMultiFormatReader(hints, 300);
-      document.getElementById('scanEngineLabel').textContent = '✅ ZXing 一維條碼';
+      document.getElementById('scanEngineLabel').textContent = '✅ ZXing 一維條碼（不讀QR）';
       return true;
     }
   } catch(e) {}
-  document.getElementById('scanEngineLabel').textContent = '⚠️ 僅支援手動輸入';
+  document.getElementById('scanEngineLabel').textContent = '⚠️ 載入失敗';
   return false;
 }
 window.addEventListener('load', function(){ initZXing(); });
@@ -638,48 +637,59 @@ function camConfirm() {
 
 function startZXingScan(purpose) {
   if (!zxingReader) {
-    document.getElementById('camWrap').style.display = 'none';
-    setTimeout(function(){ document.getElementById('camInput').focus(); }, 200);
+    document.getElementById('cam-msg').textContent = '掃描引擎載入失敗，請手動輸入';
     return;
   }
 
   var video = document.getElementById('camVideo');
+  var retryCount = 0;
+  var MAX_RETRY = 3;
 
-  zxingReader.decodeFromConstraints(
-    { audio:false, video:{ facingMode:'environment', width:{ideal:640}, height:{ideal:480} } },
-    video,
-    function(result, err) {
-      if (!camScanActive || camDone) return;
-      if (result && result.getText()) {
-        camDone = true;
-        var code = result.getText().trim();
-        if (video.srcObject) camStream = video.srcObject;
-        var p = purpose;
-        closeCamModal();
-        if (p==='staff') { loginStaff(code); } else { smartScan(code); }
+  function tryDecode() {
+    if (!camScanActive || camDone) return;
+
+    // 每次重試都重新建立 reader
+    zxingReader = null;
+    initZXing();
+    if (!zxingReader) return;
+
+    zxingReader.decodeFromConstraints(
+      { audio:false, video:{ facingMode:'environment', width:{ideal:1280}, height:{ideal:720} } },
+      video,
+      function(result, err) {
+        if (!camScanActive || camDone) return;
+        if (result && result.getText()) {
+          camDone = true;
+          var code = result.getText().trim();
+          if (video.srcObject) camStream = video.srcObject;
+          var p = purpose;
+          closeCamModal();
+          if (p==='staff') { loginStaff(code); } else { smartScan(code); }
+        }
+        if (!camDone && video.srcObject) {
+          camStream = video.srcObject;
+          document.getElementById('cam-msg').textContent = '對準一維條碼掃描（不讀QR）';
+        }
       }
-      if (!camDone && video.srcObject) {
-        camStream = video.srcObject;
-        document.getElementById('cam-msg').textContent = '對準條碼即可自動掃描';
+    ).catch(function() {
+      // 失敗自動重試，最多重試 MAX_RETRY 次
+      retryCount++;
+      if (retryCount <= MAX_RETRY && camScanActive && !camDone) {
+        document.getElementById('cam-msg').textContent = '相機啟動中，請稍候... ('+retryCount+'/'+MAX_RETRY+')';
+        setTimeout(tryDecode, 1000);
+      } else {
+        // 重試全部失敗，顯示提示但保持 Modal 開啟
+        document.getElementById('cam-msg').textContent = '相機無法啟動，請用下方手動輸入';
       }
-    }
-  ).catch(function() {
-    document.getElementById('camWrap').style.display = 'none';
-    document.getElementById('cam-msg').textContent = '無法開啟相機，請手動輸入';
-    setTimeout(function(){ document.getElementById('camInput').focus(); }, 200);
-  });
+    });
+  }
+
+  tryDecode();
 
   setTimeout(function(){
-    if (camScanActive && !camDone)
-      document.getElementById('cam-msg').textContent = '對準條碼即可自動掃描';
-  }, 1500);
-
-  setTimeout(function(){
-    if (camScanActive && !camDone && (!video.srcObject || !video.videoWidth)) {
-      document.getElementById('camWrap').style.display = 'none';
-      setTimeout(function(){ document.getElementById('camInput').focus(); }, 200);
-    }
-  }, 3000);
+    if (camScanActive && !camDone && video.srcObject)
+      document.getElementById('cam-msg').textContent = '對準一維條碼掃描（不讀QR）';
+  }, 2000);
 }
 
 // ============================================================
