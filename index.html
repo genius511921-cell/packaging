@@ -146,10 +146,10 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
 
 <div class="app-header">
   <div class="app-title"><div class="dot"></div>出貨包裝管理系統</div>
-  <button class="staff-badge" id="staffBadge" onclick="openStaffModal()" style="display:none">
+  <button class="staff-badge" id="staffBadge" onclick="openStaffModal()" style="display:flex">
     <span>👤</span>
-    <span class="staff-badge-text" id="staffBadgeText">-</span>
-    <span class="staff-badge-hint">換人</span>
+    <span class="staff-badge-text" id="staffBadgeText">點此登錄</span>
+    <span class="staff-badge-hint" id="staffBadgeHint">登錄</span>
   </button>
 </div>
 <div id="statusBar" class="status-bar"></div>
@@ -173,35 +173,15 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
     <button class="mode-btn"        id="modeUsbBtn" onclick="setMode('usb')">🔌 手動/USB</button>
   </div>
 
-  <div class="card">
-    <div class="card-header"><div class="badge-0">0</div>包裝人員登錄</div>
-    <div class="card-body">
-      <div id="staffNotLoggedIn">
-        <button class="btn btn-purple" onclick="openStaffModal()">👤 登錄員工識別證</button>
-      </div>
-      <div id="staffLoggedIn" style="display:none">
-        <div class="staff-row">
-          <div class="staff-info">
-            <div class="staff-ava">👤</div>
-            <div>
-              <div class="staff-name-lbl">目前包裝人員</div>
-              <div class="staff-name-val" id="staffNameDisplay">-</div>
-            </div>
-          </div>
-          <button class="btn btn-gray btn-sm" onclick="openStaffModal()">🔄 換人</button>
-        </div>
-      </div>
-    </div>
-  </div>
+  <!-- 包裝人員登錄已移至右上角 staffBadge -->
 
   <div id="curCard" class="current-session" style="display:none">
     <div class="ses-label">⏳ 目前包裝中</div>
     <div class="ses-no" id="curNo">-</div>
     <div class="ses-time" id="curTime">-</div>
     <!-- 緊急解除區 -->
-    <div style="margin-top:10px;display:flex;gap:8px;">
-      <button class="btn btn-danger" style="flex:1;padding:10px;font-size:12px;" onclick="abandonPkg()">🗑️ 放棄此件</button>
-      <button class="btn btn-blue"   style="flex:1;padding:10px;font-size:12px;" onclick="forceFinishPkg()">✅ 強制完成</button>
+    <div style="margin-top:10px;">
+      <button class="btn btn-danger" style="padding:10px;font-size:12px;width:100%;" onclick="rescanPkg()">🔄 重新掃描（取消此件，重新輸入條碼）</button>
     </div>
     <!-- 覆蓋條碼輸入 -->
     <div style="margin-top:8px;display:flex;gap:6px;">
@@ -221,7 +201,7 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
       <div class="card-header"><div class="badge-1">1&amp;2</div>掃描面單條碼</div>
       <div class="card-body">
         <button class="btn btn-green" onclick="openCamModal('scan')">📷 開啟相機掃描</button>
-        <div class="input-hint" id="camHint">第一次掃 → 開始計時 ／ 同條碼再掃（≥30秒）→ 完成</div>
+        <div class="input-hint" id="camHint">第一次掃 → 開始計時 ／ 同條碼再掃（≥20秒）→ 完成</div>
       </div>
     </div>
   </div>
@@ -285,7 +265,7 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
   <div class="settings-card">
     <div class="settings-title">ℹ️ 系統資訊</div>
     <div style="font-size:12px;color:var(--text2);line-height:2.4">
-      <div>版本：v13.5.0（中文輸入法防護）</div>
+      <div>版本：v13.7.0（重新掃描+20秒判斷）</div>
       <div>目前模式：<span id="currentModeLabel" style="color:var(--accent)">-</span></div>
       <div>掃描引擎：<span id="scanEngineLabel" style="color:var(--accent)">載入中...</span></div>
       <div>Firebase：<span id="fbStatus" style="color:var(--accent)">檢查中...</span></div>
@@ -765,7 +745,7 @@ function smartScan(code) {
 
   if (currentSession.trackingNo === code) {
     var sec = Math.round((now - currentSession.startTime) / 1000);
-    if (sec < 30) {
+    if (sec < 20) {
       showStatus('⚠️ 誤刷！距開始僅 '+sec+' 秒，視為同一筆','error');
     } else {
       finishPkg(code);
@@ -820,10 +800,11 @@ function finishPkg(no) {
 // 緊急解除功能
 // ============================================================
 
-// 放棄此件：直接從資料庫刪除這筆，系統恢復空閒
-function abandonPkg() {
+// 重新掃描：取消此件並清除，游標跳到覆蓋輸入框等待重新輸入
+function rescanPkg() {
   if (!currentSession) return;
   var no = currentSession.trackingNo;
+  // 從資料庫刪除
   if (dbReady && currentSession.firebaseKey) {
     db.ref('packages/'+currentSession.firebaseKey).remove();
   } else {
@@ -833,18 +814,12 @@ function abandonPkg() {
     renderRecords(); updateStats();
   }
   currentSession = null;
-  document.getElementById('overrideInput').value = '';
-  setHint('第一次掃 → 開始計時 ／ 同條碼再掃（≥30秒）→ 完成');
-  showStatus('🗑️ 已放棄：'+no+'（未記錄完成）','error');
-}
-
-// 強制完成：直接標記完成，不管條碼對不對
-function forceFinishPkg() {
-  if (!currentSession) return;
-  var no = currentSession.trackingNo;
-  finishPkg(no);
-  document.getElementById('overrideInput').value = '';
-  setHint('✅ 完成！可繼續掃下一件');
+  showStatus('🔄 已取消：'+no+'，請重新掃描','staff');
+  setHint('第一次掃 → 開始計時 ／ 同條碼再掃（≥20秒）→ 完成');
+  // 清除覆蓋輸入框並 focus，等待重新輸入
+  var ov = document.getElementById('overrideInput');
+  if (ov) { ov.value = ''; setTimeout(function(){ ov.focus(); }, 200); }
+  // USB模式也 focus 回輸入框
   setTimeout(function(){ focusUsbInput(); }, 300);
 }
 
@@ -922,12 +897,11 @@ function doDelete() {
 // ============================================================
 function updateStaffUI() {
   var s = currentStaff;
-  document.getElementById('staffBadge').style.display = s?'flex':'none';
-  if(s) document.getElementById('staffBadgeText').textContent = s;
-  document.getElementById('staffNotLoggedIn').style.display = s?'none':'block';
-  document.getElementById('staffLoggedIn').style.display    = s?'block':'none';
-  if(s) document.getElementById('staffNameDisplay').textContent = s;
-  document.getElementById('settingsStaff').textContent = s||'未登錄';
+  // 右上角永遠顯示
+  document.getElementById('staffBadge').style.display = 'flex';
+  document.getElementById('staffBadgeText').textContent = s || '點此登錄';
+  document.getElementById('staffBadgeHint').textContent = s ? '換人' : '登錄';
+  document.getElementById('settingsStaff').textContent = s || '未登錄';
   if(s) document.getElementById('usbStaffCard').style.display = 'none';
 }
 
