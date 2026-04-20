@@ -280,7 +280,7 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
   <div class="settings-card">
     <div class="settings-title">ℹ️ 系統資訊</div>
     <div style="font-size:12px;color:var(--text2);line-height:2.4">
-      <div>版本：v13.1.0（相機自動重試，不強制跳手動）</div>
+      <div>版本：v13.3.0（完成後留在掃描頁）</div>
       <div>目前模式：<span id="currentModeLabel" style="color:var(--accent)">-</span></div>
       <div>掃描引擎：<span id="scanEngineLabel" style="color:var(--accent)">載入中...</span></div>
       <div>Firebase：<span id="fbStatus" style="color:var(--accent)">檢查中...</span></div>
@@ -380,7 +380,7 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.20.0/umd/index.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.18.6/umd/index.min.js"></script>
 <script>
 // ============================================================
 // 全域狀態
@@ -654,7 +654,7 @@ function startZXingScan(purpose) {
     if (!zxingReader) return;
 
     zxingReader.decodeFromConstraints(
-      { audio:false, video:{ facingMode:'environment', width:{ideal:1280}, height:{ideal:720} } },
+      { audio:false, video:{ facingMode:'environment', width:{ideal:640}, height:{ideal:480} } },
       video,
       function(result, err) {
         if (!camScanActive || camDone) return;
@@ -724,8 +724,9 @@ function smartScan(code) {
       showStatus('⚠️ 誤刷！距開始僅 '+sec+' 秒，視為同一筆','error');
     } else {
       finishPkg(code);
-      setHint('第一次掃 → 開始計時 ／ 同條碼再掃（≥30秒）→ 完成');
-      switchTab('records');
+      setHint('✅ 完成！可繼續掃下一件');
+      // 停留在掃描頁，USB模式重新focus輸入框，等待下一件
+      setTimeout(function(){ focusUsbInput(); }, 300);
     }
     return;
   }
