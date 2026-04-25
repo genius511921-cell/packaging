@@ -9,7 +9,7 @@
 :root{
   --bg:#0d0f14;--surface:#161a22;--surface2:#1e2430;--border:#2a3040;
   --accent:#00e5a0;--accent2:#0088ff;--accent3:#c084fc;
-  --warn:#ffaa00;--danger:#ff4455;
+  --warn:#ffaa00;--danger:#ff4455;--gold:#ffd700;--silver:#c0c0c0;--bronze:#cd7f32;
   --text:#e8edf5;--text2:#8892a4;
   --r:14px;--font:'Noto Sans TC',sans-serif;--mono:'JetBrains Mono',monospace;
 }
@@ -17,11 +17,23 @@
 body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;max-width:480px;margin:0 auto;overflow-x:hidden;}
 button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearance:none;outline:none;}
 
+/* ===== 登入閘門 ===== */
+.login-gate{position:fixed;inset:0;background:linear-gradient(135deg,#0d0f14 0%,#1a2035 100%);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;}
+.gate-box{width:100%;max-width:340px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px 22px;text-align:center;}
+.gate-icon{font-size:46px;margin-bottom:8px;}
+.gate-title{font-size:18px;font-weight:900;color:var(--text);margin-bottom:4px;}
+.gate-subtitle{font-size:12px;color:var(--text2);margin-bottom:22px;}
+.gate-input{display:block;width:100%;background:var(--bg);border:2px solid var(--border);border-radius:10px;padding:14px;color:var(--text);font-family:var(--mono);font-size:16px;text-align:center;letter-spacing:2px;outline:none;-webkit-appearance:none;}
+.gate-input:focus{border-color:var(--accent3);box-shadow:0 0 0 3px rgba(192,132,252,.15);}
+.gate-btn{display:block;width:100%;margin-top:14px;padding:14px;border:none;border-radius:10px;font-family:var(--font);font-size:15px;font-weight:700;background:linear-gradient(135deg,#c084fc,#9333ea);color:#fff;}
+.gate-err{font-size:12px;color:var(--danger);margin-top:10px;min-height:18px;font-weight:500;}
+.gate-hint{font-size:10px;color:var(--text2);margin-top:18px;line-height:1.7;}
+
 .app-header{background:linear-gradient(135deg,#161a22,#1a2035);padding:14px 14px 11px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:10px;}
 .app-title{font-size:15px;font-weight:900;color:var(--text);display:flex;align-items:center;gap:7px;white-space:nowrap;}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:pulse 2s infinite;flex-shrink:0;}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.8);}}
-.staff-badge{display:none;align-items:center;gap:5px;background:rgba(192,132,252,.12);border:1px solid rgba(192,132,252,.35);border-radius:20px;padding:5px 10px 5px 8px;touch-action:manipulation;cursor:pointer;flex-shrink:0;max-width:160px;}
+.staff-badge{display:flex;align-items:center;gap:5px;background:rgba(192,132,252,.12);border:1px solid rgba(192,132,252,.35);border-radius:20px;padding:5px 10px 5px 8px;touch-action:manipulation;cursor:pointer;flex-shrink:0;max-width:160px;}
 .staff-badge-text{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .staff-badge-hint{font-size:10px;color:var(--text2);}
 
@@ -31,7 +43,6 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
 .status-bar.error  {background:rgba(255,68,85,.1);border-color:var(--danger);color:var(--danger);}
 .status-bar.staff  {background:rgba(192,132,252,.1);border-color:var(--accent3);color:var(--accent3);}
 
-/* 掃描區放大提示（再放大20%）*/
 .scan-status{display:none;padding:17px 18px;font-size:19px;font-weight:700;border-radius:10px;margin-bottom:12px;border-left:6px solid;line-height:1.5;}
 .scan-status.active {background:rgba(255,170,0,.13);border-color:var(--warn);color:var(--warn);}
 .scan-status.success{background:rgba(0,229,160,.13);border-color:var(--accent);color:var(--accent);}
@@ -49,8 +60,8 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
 .avg-value{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--accent);white-space:nowrap;}
 
 .tab-bar{display:flex;background:var(--surface);border-top:1px solid var(--border);position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:100;}
-.tab-btn{flex:1;padding:10px 6px 9px;background:none;border:none;color:var(--text2);font-family:var(--font);font-size:10px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:3px;}
-.tab-btn .ti{font-size:19px;}
+.tab-btn{flex:1;padding:10px 4px 9px;background:none;border:none;color:var(--text2);font-family:var(--font);font-size:10px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.tab-btn .ti{font-size:18px;}
 .tab-btn.active{color:var(--accent);}
 .page{display:none;padding:12px 12px 80px;}
 .page.active{display:block;}
@@ -79,9 +90,6 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
 .ses-label{font-size:10px;color:var(--warn);margin-bottom:4px;font-weight:700;letter-spacing:1px;}
 .ses-no{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--text);word-break:break-all;}
 .ses-time{font-size:11px;color:var(--text2);margin-top:3px;}
-.mode-toggle{display:flex;gap:8px;margin-bottom:12px;}
-.mode-btn{flex:1;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text2);font-family:var(--font);font-size:12px;font-weight:700;text-align:center;}
-.mode-btn.active{background:rgba(0,229,160,.1);border-color:var(--accent);color:var(--accent);}
 
 .usb-input-wrap{position:relative;}
 .usb-input-wrap .focus-badge{position:absolute;top:-10px;right:0;background:var(--accent);color:#0d1a14;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;display:none;}
@@ -93,6 +101,11 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
 .auto-bar-wrap{height:4px;background:var(--surface2);border-radius:2px;margin-top:8px;overflow:hidden;display:none;}
 .auto-bar{height:4px;background:var(--accent);border-radius:2px;width:100%;transition:width 1s linear;}
 .gap{height:10px;}
+
+/* ===== 記錄頁工具列 ===== */
+.toolbar{display:flex;gap:6px;margin-bottom:10px;align-items:stretch;}
+.range-select{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--text);font-family:var(--font);font-size:12px;outline:none;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='%238892a4' d='M6 8L2 4h8z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:10px;padding-right:28px;}
+.export-btn{background:linear-gradient(135deg,#0088ff,#0055cc);color:#fff;border:none;border-radius:10px;padding:0 14px;font-family:var(--font);font-size:12px;font-weight:700;white-space:nowrap;}
 
 .filter-row{display:flex;gap:8px;margin-bottom:10px;}
 .si{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--text);font-family:var(--font);font-size:13px;outline:none;-webkit-appearance:none;}
@@ -106,6 +119,8 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
 .record-status{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;white-space:nowrap;}
 .record-status.done  {background:rgba(0,229,160,.12);color:var(--accent);}
 .record-status.active{background:rgba(255,170,0,.12);color:var(--warn);}
+.record-del-btn{background:rgba(255,68,85,.1);border:1px solid rgba(255,68,85,.3);border-radius:6px;width:28px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:var(--danger);margin-left:6px;padding:0;flex-shrink:0;}
+.record-del-btn:active{background:rgba(255,68,85,.25);}
 .record-staff{font-size:12px;color:var(--accent3);margin-bottom:6px;font-weight:500;}
 .record-times{display:flex;flex-direction:column;gap:3px;}
 .time-row{display:flex;align-items:center;gap:7px;font-size:12px;}
@@ -114,6 +129,29 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
 .time-value.accent{color:var(--accent);font-weight:700;}
 .empty-state{text-align:center;padding:40px 20px;color:var(--text2);}
 .empty-icon{font-size:44px;margin-bottom:10px;}
+
+/* ===== 排行榜 ===== */
+.leaderboard-summary{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-bottom:12px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.lb-summary-item{text-align:center;}
+.lb-summary-num{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--accent2);}
+.lb-summary-lbl{font-size:10px;color:var(--text2);margin-top:2px;}
+.lb-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;}
+.lb-card.rank-1{border-left:4px solid var(--gold);background:linear-gradient(90deg,rgba(255,215,0,.07),var(--surface) 60%);}
+.lb-card.rank-2{border-left:4px solid var(--silver);background:linear-gradient(90deg,rgba(192,192,192,.07),var(--surface) 60%);}
+.lb-card.rank-3{border-left:4px solid var(--bronze);background:linear-gradient(90deg,rgba(205,127,50,.08),var(--surface) 60%);}
+.lb-rank{font-family:var(--mono);font-size:24px;font-weight:900;color:var(--text2);min-width:42px;text-align:center;flex-shrink:0;}
+.lb-card.rank-1 .lb-rank{color:var(--gold);}
+.lb-card.rank-2 .lb-rank{color:var(--silver);}
+.lb-card.rank-3 .lb-rank{color:var(--bronze);}
+.lb-info{flex:1;min-width:0;}
+.lb-name{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--accent3);margin-bottom:5px;word-break:break-all;}
+.lb-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:11px;}
+.lb-stat-item{display:flex;flex-direction:column;gap:1px;}
+.lb-stat-lbl{color:var(--text2);font-size:10px;}
+.lb-stat-val{font-family:var(--mono);color:var(--text);font-weight:700;font-size:12px;}
+.lb-stat-val.accent{color:var(--accent);}
+.lb-stat-val.warn{color:var(--warn);}
+
 .settings-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px;}
 .settings-title{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:1px;margin-bottom:12px;text-transform:uppercase;}
 .firebase-note{background:rgba(0,136,255,.07);border:1px solid rgba(0,136,255,.22);border-radius:10px;padding:12px;font-size:12px;color:var(--text2);line-height:1.8;margin-bottom:12px;}
@@ -121,20 +159,17 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
 .danger-zone{background:rgba(255,68,85,.06);border:1px solid rgba(255,68,85,.25);border-radius:var(--r);padding:14px;margin-bottom:12px;}
 .danger-title{font-size:11px;font-weight:700;color:var(--danger);letter-spacing:1px;margin-bottom:10px;text-transform:uppercase;}
 
+/* ===== 變更密碼工具 ===== */
+.pw-tool-input{display:block;width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-family:var(--mono);font-size:13px;outline:none;-webkit-appearance:none;margin-bottom:8px;}
+.pw-tool-input:focus{border-color:var(--accent2);}
+.pw-tool-result{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px;margin-top:10px;display:none;}
+.pw-tool-result-lbl{font-size:10px;color:var(--text2);margin-bottom:5px;letter-spacing:1px;}
+.pw-tool-result-val{font-family:var(--mono);font-size:11px;color:var(--accent);word-break:break-all;line-height:1.6;user-select:all;-webkit-user-select:all;}
+.pw-tool-copy{margin-top:8px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:6px 12px;color:var(--text);font-size:11px;font-weight:700;}
+
 .modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.88);z-index:200;align-items:flex-end;justify-content:center;}
 .modal-sheet{background:var(--surface);border-radius:20px 20px 0 0;width:100%;max-width:480px;padding:20px 16px 40px;max-height:90vh;overflow-y:auto;}
 .modal-title{font-size:15px;font-weight:900;text-align:center;margin-bottom:16px;}
-.cam-wrap{position:relative;width:100%;background:#000;border-radius:12px;overflow:hidden;margin-bottom:10px;}
-.cam-wrap video{display:block;width:100%;max-height:320px;object-fit:cover;}
-.scan-line{position:absolute;left:5%;right:5%;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);animation:sl 1.6s ease-in-out infinite;z-index:3;}
-@keyframes sl{0%{top:10%;}50%{top:85%;}100%{top:10%;}}
-.sc{position:absolute;width:22px;height:22px;border-color:var(--accent);border-style:solid;z-index:3;}
-.sc.tl{top:6px;left:6px;border-width:3px 0 0 3px;}
-.sc.tr{top:6px;right:6px;border-width:3px 3px 0 0;}
-.sc.bl{bottom:6px;left:6px;border-width:0 0 3px 3px;}
-.sc.br{bottom:6px;right:6px;border-width:0 3px 3px 0;}
-#cam-msg{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.65);padding:6px;text-align:center;font-size:12px;color:#fff;z-index:3;}
-.modal-sep{text-align:center;font-size:11px;color:var(--text2);margin:8px 0;}
 .delete-step{display:none;}
 .delete-step.active{display:block;}
 .step-label{font-size:11px;font-weight:700;color:var(--text2);text-align:center;margin-bottom:12px;letter-spacing:1px;}
@@ -144,9 +179,34 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
 </head>
 <body>
 
+<!-- ============================================================ -->
+<!-- 登入閘門                                                       -->
+<!-- ============================================================ -->
+<div class="login-gate" id="loginGate">
+  <div class="gate-box">
+    <div class="gate-icon">📦</div>
+    <div class="gate-title">出貨包裝管理系統</div>
+    <div class="gate-subtitle">請輸入系統密碼以繼續</div>
+    <input class="gate-input" id="loginPass" type="password"
+      placeholder="輸入密碼..." autocomplete="off"
+      onkeydown="if(event.key==='Enter') doLogin()"/>
+    <button class="gate-btn" onclick="doLogin()">🔓 登入</button>
+    <div class="gate-err" id="loginErr"></div>
+    <div class="gate-hint">
+      首次使用請洽系統管理員索取密碼<br>
+      預設密碼：<span style="color:var(--accent3)">pkg2026</span>（請立即變更）
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 主應用                                                         -->
+<!-- ============================================================ -->
+<div id="mainApp" style="display:none">
+
 <div class="app-header">
   <div class="app-title"><div class="dot"></div>出貨包裝管理系統</div>
-  <button class="staff-badge" id="staffBadge" onclick="openStaffModal()" style="display:flex">
+  <button class="staff-badge" id="staffBadge" onclick="openStaffModal()">
     <span>👤</span>
     <span class="staff-badge-text" id="staffBadgeText">點此登錄</span>
     <span class="staff-badge-hint" id="staffBadgeHint">登錄</span>
@@ -167,23 +227,18 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
   </div>
 </div>
 
+<!-- ============================================================ -->
+<!-- 掃描頁                                                         -->
+<!-- ============================================================ -->
 <div id="page-scan" class="page active">
-  <div class="mode-toggle">
-    <button class="mode-btn active" id="modeCamBtn" onclick="setMode('cam')">📷 相機掃描</button>
-    <button class="mode-btn"        id="modeUsbBtn" onclick="setMode('usb')">🔌 手動/USB</button>
-  </div>
-
-  <!-- 包裝人員登錄已移至右上角 staffBadge -->
 
   <div id="curCard" class="current-session" style="display:none">
     <div class="ses-label">⏳ 目前包裝中</div>
     <div class="ses-no" id="curNo">-</div>
     <div class="ses-time" id="curTime">-</div>
-    <!-- 緊急解除區 -->
     <div style="margin-top:10px;">
       <button class="btn btn-danger" style="padding:10px;font-size:12px;width:100%;" onclick="rescanPkg()">🔄 重新掃描（取消此件，重新輸入條碼）</button>
     </div>
-    <!-- 覆蓋條碼輸入 -->
     <div style="margin-top:8px;display:flex;gap:6px;">
       <input class="big-input" id="overrideInput" type="text"
         style="font-size:13px;padding:10px;letter-spacing:0;"
@@ -193,59 +248,58 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
     </div>
   </div>
 
-  <!-- 掃描區放大狀態提示 -->
   <div id="scanStatus" class="scan-status"></div>
 
-  <div id="camModeArea">
-    <div class="card">
-      <div class="card-header"><div class="badge-1">1&amp;2</div>掃描面單條碼</div>
-      <div class="card-body">
-        <button class="btn btn-green" onclick="openCamModal('scan')">📷 開啟相機掃描</button>
-        <div class="input-hint" id="camHint">第一次掃 → 開始計時 ／ 同條碼再掃（≥20秒）→ 完成</div>
+  <div class="card">
+    <div class="card-header"><div class="badge-1">1&amp;2</div>掃描面單條碼</div>
+    <div class="card-body">
+      <div id="imeWarning" style="display:none;background:rgba(255,68,85,.12);border:2px solid var(--danger);border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:14px;font-weight:700;color:var(--danger);text-align:center;">
+        ⚠️ 請切換為英文輸入法！<br>
+        <span style="font-size:11px;font-weight:400;color:var(--text2)">按 Shift 或切換輸入法後再掃描</span>
       </div>
+      <div class="usb-input-wrap" id="usbInputWrap">
+        <div class="focus-badge">✅ 等待掃描中</div>
+        <input class="big-input" id="usbInput" type="text"
+          inputmode="text" enterkeyhint="send"
+          placeholder="等待掃描器輸入..."
+          autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+          onfocus="onUsbFocus()" onblur="onUsbBlur()"/>
+      </div>
+      <div class="auto-bar-wrap" id="autoBarWrap">
+        <div class="auto-bar" id="autoBar"></div>
+      </div>
+      <div class="input-hint" id="usbHint">掃描後自動 1 秒送出，無需按任何按鈕<br>第一次掃 → 開始 ／ 同條碼再掃（≥20秒）→ 完成</div>
     </div>
   </div>
 
-  <div id="usbModeArea" style="display:none">
-    <div class="card">
-      <div class="card-header"><div class="badge-1">1&amp;2</div>掃描面單條碼</div>
-      <div class="card-body">
-        <!-- 輸入法警示 -->
-        <div id="imeWarning" style="display:none;background:rgba(255,68,85,.12);border:2px solid var(--danger);border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:14px;font-weight:700;color:var(--danger);text-align:center;">
-          ⚠️ 請切換為英文輸入法！<br>
-          <span style="font-size:11px;font-weight:400;color:var(--text2)">按 Shift 或切換輸入法後再掃描</span>
-        </div>
-        <div class="usb-input-wrap" id="usbInputWrap">
-          <div class="focus-badge">✅ 等待掃描中</div>
-          <input class="big-input" id="usbInput" type="text"
-            inputmode="text" enterkeyhint="send"
-            placeholder="等待掃描器輸入..."
-            autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-            onfocus="onUsbFocus()" onblur="onUsbBlur()"/>
-        </div>
-        <div class="auto-bar-wrap" id="autoBarWrap">
-          <div class="auto-bar" id="autoBar"></div>
-        </div>
-        <div class="input-hint" id="usbHint">掃描後自動 1 秒送出，無需按任何按鈕<br>第一次掃 → 開始 ／ 同條碼再掃（≥30秒）→ 完成</div>
-      </div>
-    </div>
-    <div class="card" id="usbStaffCard" style="display:none">
-      <div class="card-header"><div class="badge-0">0</div>輸入員工識別碼</div>
-      <div class="card-body">
-        <input class="big-input" id="usbStaffInput" type="text" inputmode="text" enterkeyhint="send"
-          placeholder="輸入或掃描員工編號..."
-          autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
-        <div class="gap"></div>
-        <button class="btn btn-purple" onclick="usbStaffConfirm()">✔ 確認登錄</button>
-      </div>
+  <div class="card" id="usbStaffCard" style="display:none">
+    <div class="card-header"><div class="badge-0">0</div>輸入員工識別碼</div>
+    <div class="card-body">
+      <input class="big-input" id="usbStaffInput" type="text" inputmode="text" enterkeyhint="send"
+        placeholder="輸入或掃描員工編號..."
+        autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <div class="gap"></div>
+      <button class="btn btn-purple" onclick="usbStaffConfirm()">✔ 確認登錄</button>
     </div>
   </div>
 </div>
 
+<!-- ============================================================ -->
+<!-- 記錄頁（含 CSV 匯出）                                          -->
+<!-- ============================================================ -->
 <div id="page-records" class="page">
   <div class="avg-card" style="margin-bottom:10px">
     <span class="avg-icon">⏱</span><span class="avg-label">全部記錄平均單件時間</span>
     <span class="avg-value" id="statAvg2">－</span>
+  </div>
+  <div class="toolbar">
+    <select class="range-select" id="recordRange" onchange="renderRecords()">
+      <option value="all">📅 全部記錄</option>
+      <option value="today" selected>📅 今日</option>
+      <option value="week">📅 本週</option>
+      <option value="month">📅 本月</option>
+    </select>
+    <button class="export-btn" onclick="exportCSV()">📥 匯出 CSV</button>
   </div>
   <div class="filter-row">
     <input id="searchInput" class="si" placeholder="🔍 搜尋物流編號..." oninput="renderRecords()" style="flex:2"/>
@@ -254,61 +308,92 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
   <div id="recordList"></div>
 </div>
 
-<div id="page-settings" class="page">
-  <div class="firebase-note">
-    <strong>📌 Firebase 設定說明</strong><br><br>
-    1. 前往 <strong>console.firebase.google.com</strong><br>
-    2. 建立新專案 → 新增網頁應用程式<br>
-    3. 啟用 <strong>Realtime Database</strong>（測試模式）<br>
-    4. 複製 firebaseConfig → 用記事本開啟此 HTML 填入設定
+<!-- ============================================================ -->
+<!-- 排行榜頁                                                       -->
+<!-- ============================================================ -->
+<div id="page-leaderboard" class="page">
+  <div class="toolbar">
+    <select class="range-select" id="lbRange" onchange="renderLeaderboard()">
+      <option value="all">📅 全部期間</option>
+      <option value="today" selected>📅 今日</option>
+      <option value="week">📅 本週</option>
+      <option value="month">📅 本月</option>
+    </select>
+    <select class="range-select" id="lbSort" onchange="renderLeaderboard()" style="flex:1">
+      <option value="avg">⚡ 按平均時間</option>
+      <option value="count">🔢 按件數</option>
+      <option value="best">🏆 按最快時間</option>
+    </select>
   </div>
+  <div class="leaderboard-summary" id="lbSummary" style="display:none">
+    <div class="lb-summary-item">
+      <div class="lb-summary-num" id="lbTotalStaff">0</div>
+      <div class="lb-summary-lbl">員工人數</div>
+    </div>
+    <div class="lb-summary-item">
+      <div class="lb-summary-num" id="lbTotalCount">0</div>
+      <div class="lb-summary-lbl">完成件數</div>
+    </div>
+  </div>
+  <div id="leaderboardList"></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 設定頁                                                         -->
+<!-- ============================================================ -->
+<div id="page-settings" class="page">
   <div class="settings-card">
     <div class="settings-title">ℹ️ 系統資訊</div>
     <div style="font-size:12px;color:var(--text2);line-height:2.4">
-      <div>版本：v13.7.0（重新掃描+20秒判斷）</div>
-      <div>目前模式：<span id="currentModeLabel" style="color:var(--accent)">-</span></div>
-      <div>掃描引擎：<span id="scanEngineLabel" style="color:var(--accent)">載入中...</span></div>
+      <div>版本：v14.1.0（單筆刪除）</div>
       <div>Firebase：<span id="fbStatus" style="color:var(--accent)">檢查中...</span></div>
       <div>目前人員：<span id="settingsStaff" style="color:var(--accent3)">未登錄</span></div>
       <div>目前時間：<span id="currentTime">-</span></div>
     </div>
+    <div class="gap"></div>
+    <button class="btn btn-gray" onclick="doLogout()">🔒 登出系統</button>
   </div>
+
+  <div class="settings-card">
+    <div class="settings-title">🔑 變更密碼工具</div>
+    <div style="font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:12px">
+      輸入新密碼後產生 hash 字串，<strong style="color:var(--warn)">用記事本打開 HTML 把對應的 LOGIN_HASH 或 ADMIN_HASH 換掉</strong>，存檔後重新部署。
+    </div>
+    <input class="pw-tool-input" id="pwToolInput" type="text"
+      placeholder="輸入新密碼（建議 12 字元以上）..."
+      autocomplete="off" oninput="generatePwHash()"/>
+    <div class="pw-tool-result" id="pwToolResult">
+      <div class="pw-tool-result-lbl">產生的 HASH 字串（複製此行）：</div>
+      <div class="pw-tool-result-val" id="pwToolHash">-</div>
+      <button class="pw-tool-copy" onclick="copyPwHash()">📋 複製 hash</button>
+    </div>
+  </div>
+
+  <div class="firebase-note">
+    <strong>⚠️ 安全提醒</strong><br><br>
+    1. <strong>立即變更預設密碼</strong>（pkg2026 / admin2026）<br>
+    2. GitHub repo 強烈建議設為 <strong>Private</strong><br>
+    3. Firebase Realtime Database 規則建議設為「需要驗證」
+  </div>
+
   <div class="danger-zone">
     <div class="danger-title">⚠️ 危險操作</div>
     <div style="font-size:12px;color:var(--text2);margin-bottom:12px;line-height:1.7">
-      刪除後台所有包裝記錄，無法復原。<br>需輸入管理員密碼（9位數）才可執行。
+      刪除後台所有包裝記錄，無法復原。<br>需輸入管理員密碼才可執行。
     </div>
     <button class="btn btn-danger" onclick="openDeleteModal()">🗑️ 清除所有資料</button>
   </div>
 </div>
 
+<!-- Tab Bar -->
 <div class="tab-bar">
-  <button class="tab-btn active" id="tab-scan"     onclick="switchTab('scan')">    <span class="ti">📦</span>包裝掃描</button>
-  <button class="tab-btn"        id="tab-records"  onclick="switchTab('records')"> <span class="ti">📋</span>記錄查詢</button>
-  <button class="tab-btn"        id="tab-settings" onclick="switchTab('settings')"><span class="ti">⚙️</span>設定</button>
+  <button class="tab-btn active" id="tab-scan"        onclick="switchTab('scan')">       <span class="ti">📦</span>掃描</button>
+  <button class="tab-btn"        id="tab-records"     onclick="switchTab('records')">    <span class="ti">📋</span>記錄</button>
+  <button class="tab-btn"        id="tab-leaderboard" onclick="switchTab('leaderboard')"><span class="ti">📊</span>排行</button>
+  <button class="tab-btn"        id="tab-settings"    onclick="switchTab('settings')">   <span class="ti">⚙️</span>設定</button>
 </div>
 
-<div class="modal-overlay" id="camModal" style="display:none">
-  <div class="modal-sheet">
-    <div class="modal-title" id="camModalTitle">📷 掃描面單條碼</div>
-    <div class="cam-wrap" id="camWrap">
-      <video id="camVideo" autoplay playsinline muted></video>
-      <div class="scan-line"></div>
-      <div class="sc tl"></div><div class="sc tr"></div>
-      <div class="sc bl"></div><div class="sc br"></div>
-      <div id="cam-msg">正在啟動相機...</div>
-    </div>
-    <div class="modal-sep">— 或手動輸入 —</div>
-    <input class="big-input" id="camInput" type="text" inputmode="text" enterkeyhint="send"
-      placeholder="輸入條碼後按確認..."
-      autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
-    <div class="gap"></div>
-    <button class="btn btn-blue" onclick="camConfirm()">✔ 確認送出</button>
-    <div class="gap"></div>
-    <button class="btn btn-gray" onclick="closeCamModal()">✕ 取消</button>
-  </div>
-</div>
-
+<!-- 員工 Modal -->
 <div class="modal-overlay" id="staffModal" style="display:none">
   <div class="modal-sheet">
     <div class="modal-title">👤 員工識別碼登錄</div>
@@ -322,17 +407,18 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
   </div>
 </div>
 
+<!-- 刪除 Modal -->
 <div class="modal-overlay" id="deleteModal" style="display:none">
   <div class="modal-sheet">
     <div class="modal-title" style="color:var(--danger)">🗑️ 清除所有資料</div>
     <div class="delete-step active" id="delStep1">
       <div class="step-label">STEP 1 / 3 ── 輸入管理員密碼</div>
       <div style="font-size:12px;color:var(--text2);text-align:center;margin-bottom:14px;line-height:1.8">
-        請輸入 <span style="color:var(--warn);font-weight:700">9 位數</span> 管理員密碼：
+        請輸入<span style="color:var(--warn);font-weight:700">管理員密碼</span>：
       </div>
       <input class="big-input" id="deletePassInput" type="password"
-        inputmode="numeric" enterkeyhint="next" maxlength="9"
-        placeholder="輸入9位數密碼..." autocomplete="off"/>
+        inputmode="text" enterkeyhint="next"
+        placeholder="輸入管理員密碼..." autocomplete="off"/>
       <div style="font-size:11px;color:var(--danger);text-align:center;margin-top:6px;min-height:16px" id="delPassErr"></div>
       <div class="gap"></div>
       <button class="btn btn-warn"  onclick="deleteStep1()">下一步 →</button>
@@ -363,24 +449,105 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
   </div>
 </div>
 
+</div><!-- /mainApp -->
+
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.18.6/umd/index.min.js"></script>
 <script>
 // ============================================================
-// 全域狀態
+// 密碼設定（修改密碼請用設定頁的「變更密碼工具」產生新 hash）
 // ============================================================
-var currentStaff    = localStorage.getItem('lastStaff') || null;
+var PASSWORD_SALT = 'pkgtrkr-2026-salt-v14';
+// 預設密碼: pkg2026
+var LOGIN_HASH = '96e7540105fe282fcca4f66a93b2fadc45db222c1921cec668fe13f4bff0b7f3';
+// 預設密碼: admin2026
+var ADMIN_HASH = 'efa64408fb7c59b248454b206728ff6dd074b6089066577203305cdce5f6e083';
+
+async function sha256(text) {
+  var data = new TextEncoder().encode(text + PASSWORD_SALT);
+  var buf  = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(buf)).map(function(b){
+    return b.toString(16).padStart(2,'0');
+  }).join('');
+}
+
+// ============================================================
+// 登入 / 登出
+// ============================================================
+async function doLogin() {
+  var pw  = document.getElementById('loginPass').value;
+  var err = document.getElementById('loginErr');
+  if (!pw) { err.textContent = '⚠️ 請輸入密碼'; return; }
+  var h = await sha256(pw);
+  if (h === LOGIN_HASH) {
+    localStorage.setItem('pkgtrk_auth', h);
+    showMainApp();
+  } else {
+    err.textContent = '❌ 密碼錯誤';
+    document.getElementById('loginPass').value = '';
+  }
+}
+
+function doLogout() {
+  localStorage.removeItem('pkgtrk_auth');
+  document.getElementById('mainApp').style.display = 'none';
+  document.getElementById('loginGate').style.display = 'flex';
+  document.getElementById('loginPass').value = '';
+  document.getElementById('loginErr').textContent = '';
+  setTimeout(function(){ document.getElementById('loginPass').focus(); }, 200);
+}
+
+function showMainApp() {
+  document.getElementById('loginGate').style.display = 'none';
+  document.getElementById('mainApp').style.display = 'block';
+  document.getElementById('loginErr').textContent = '';
+  initAfterLogin();
+}
+
+async function checkLoginState() {
+  var stored = localStorage.getItem('pkgtrk_auth');
+  if (stored && stored === LOGIN_HASH) {
+    showMainApp();
+  } else {
+    document.getElementById('loginGate').style.display = 'flex';
+    setTimeout(function(){ document.getElementById('loginPass').focus(); }, 200);
+  }
+}
+
+// ============================================================
+// 變更密碼工具
+// ============================================================
+async function generatePwHash() {
+  var pw = document.getElementById('pwToolInput').value;
+  var box = document.getElementById('pwToolResult');
+  if (!pw || pw.length < 4) { box.style.display = 'none'; return; }
+  var h = await sha256(pw);
+  document.getElementById('pwToolHash').textContent = h;
+  box.style.display = 'block';
+}
+
+function copyPwHash() {
+  var t = document.getElementById('pwToolHash').textContent;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(t).then(function(){
+      showStatus('✅ 已複製到剪貼簿','success');
+    });
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showStatus('✅ 已複製到剪貼簿','success'); }
+    catch(e) { showStatus('⚠️ 請手動選取複製','error'); }
+    document.body.removeChild(ta);
+  }
+}
+
+// ============================================================
+// 全域狀態（登入後才初始化）
+// ============================================================
+var currentStaff    = null;
 var currentSession  = null;
 var allRecords      = [];
-var currentMode     = localStorage.getItem('scanMode') || 'cam';
-var camStream       = null;
-var camScanActive   = false;
-var camPurpose      = 'scan';
-var camDone         = false;  // ★ 防重複觸發旗標
 var db = null, dbReady = false;
-var zxingReader  = null;
-var zxingReader2 = null; // 反色備用 reader
 var usbAutoTimer    = null;
 var usbFocusTimer   = null;
 
@@ -396,55 +563,32 @@ var firebaseConfig = {
   messagingSenderId:'814295032829',
   appId:'1:814295032829:web:f2560e377418e3c0392f94'
 };
-try {
-  firebase.initializeApp(firebaseConfig);
-  db = firebase.database();
-  dbReady = true;
-  document.getElementById('fbStatus').textContent = '✅ 已連線';
-  loadRecords();
-} catch(e) {
-  dbReady = false;
-  document.getElementById('fbStatus').textContent = '⚠️ 本地模式';
-  renderRecords(); updateStats();
+
+function initAfterLogin() {
+  currentStaff = localStorage.getItem('lastStaff') || null;
+  try {
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    db = firebase.database();
+    dbReady = true;
+    document.getElementById('fbStatus').textContent = '✅ 已連線';
+    loadRecords();
+  } catch(e) {
+    dbReady = false;
+    document.getElementById('fbStatus').textContent = '⚠️ 本地模式';
+    renderRecords(); updateStats(); renderLeaderboard();
+  }
+  updateStaffUI();
+  setTimeout(function(){ focusUsbInput(); }, 300);
 }
+
 function loadRecords() {
   db.ref('packages').on('value', function(snap) {
     allRecords = [];
     snap.forEach(function(c){ var v=c.val(); v.id=c.key; allRecords.push(v); });
     allRecords.sort(function(a,b){ return (b.startTime||0)-(a.startTime||0); });
-    renderRecords(); updateStats();
+    renderRecords(); updateStats(); renderLeaderboard();
   });
 }
-
-// ============================================================
-// ZXing 初始化（只讀一維條碼）
-// ============================================================
-function initZXing() {
-  try {
-    if (window.ZXing) {
-      var hints = new Map();
-      // 只讀一維條碼，不讀 QR Code / Data Matrix 等二維碼
-      hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [
-        ZXing.BarcodeFormat.CODE_128,
-        ZXing.BarcodeFormat.CODE_39,
-        ZXing.BarcodeFormat.CODE_93,
-        ZXing.BarcodeFormat.EAN_13,
-        ZXing.BarcodeFormat.EAN_8,
-        ZXing.BarcodeFormat.UPC_A,
-        ZXing.BarcodeFormat.UPC_E,
-        ZXing.BarcodeFormat.ITF,
-        ZXing.BarcodeFormat.CODABAR
-      ]);
-      hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
-      zxingReader = new ZXing.BrowserMultiFormatReader(hints, 300);
-      document.getElementById('scanEngineLabel').textContent = '✅ ZXing 一維條碼（不讀QR）';
-      return true;
-    }
-  } catch(e) {}
-  document.getElementById('scanEngineLabel').textContent = '⚠️ 載入失敗';
-  return false;
-}
-window.addEventListener('load', function(){ initZXing(); });
 
 // ============================================================
 // Enter 鍵
@@ -452,44 +596,38 @@ window.addEventListener('load', function(){ initZXing(); });
 document.addEventListener('keydown', function(e) {
   if (e.key !== 'Enter') return;
   var id = document.activeElement ? document.activeElement.id : '';
+  if (id === 'loginPass')      { e.preventDefault(); doLogin(); }
   if (id === 'usbInput')       { e.preventDefault(); triggerUsbNow(); }
   if (id === 'usbStaffInput')  { e.preventDefault(); usbStaffConfirm(); }
-  if (id === 'camInput')       { e.preventDefault(); camConfirm(); }
   if (id === 'staffInput')     { e.preventDefault(); staffConfirm(); }
   if (id === 'deletePassInput'){ e.preventDefault(); deleteStep1(); }
+  if (id === 'overrideInput')  { e.preventDefault(); overridePkg(); }
 });
 
-setMode(currentMode);
-updateStaffUI();
-
 // ============================================================
-// 模式 / Tab
+// Tab
 // ============================================================
-function setMode(mode) {
-  currentMode = mode;
-  localStorage.setItem('scanMode', mode);
-  document.getElementById('camModeArea').style.display = mode==='cam'?'block':'none';
-  document.getElementById('usbModeArea').style.display = mode==='usb'?'block':'none';
-  document.getElementById('modeCamBtn').className = 'mode-btn'+(mode==='cam'?' active':'');
-  document.getElementById('modeUsbBtn').className = 'mode-btn'+(mode==='usb'?' active':'');
-  document.getElementById('currentModeLabel').textContent = mode==='cam'?'📷 相機掃描':'🔌 手動/USB';
-  if (mode === 'usb') setTimeout(function(){ focusUsbInput(); }, 300);
-}
 function switchTab(n) {
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
   document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
   document.getElementById('page-'+n).classList.add('active');
   document.getElementById('tab-'+n).classList.add('active');
-  if (n === 'scan' && currentMode === 'usb') setTimeout(function(){ focusUsbInput(); }, 300);
+  if (n === 'leaderboard') renderLeaderboard();
+  if (n === 'scan') setTimeout(function(){ focusUsbInput(); }, 300);
 }
 
 // ============================================================
 // USB 自動 focus
 // ============================================================
 function focusUsbInput() {
-  if (currentMode !== 'usb') return;
   var staffCard = document.getElementById('usbStaffCard');
-  if (staffCard && staffCard.style.display !== 'none') return;
+  if (staffCard && staffCard.style.display !== 'none') {
+    var sin = document.getElementById('usbStaffInput');
+    if (sin) sin.focus();
+    return;
+  }
+  var pg = document.getElementById('page-scan');
+  if (!pg || !pg.classList.contains('active')) return;
   var el = document.getElementById('usbInput');
   if (el) el.focus();
 }
@@ -499,10 +637,9 @@ function onUsbBlur() {
   clearTimeout(usbFocusTimer);
   usbFocusTimer = setTimeout(function(){
     var anyModal = document.getElementById('staffModal').style.display==='flex' ||
-                   document.getElementById('camModal').style.display==='flex' ||
                    document.getElementById('deleteModal').style.display==='flex';
     var staffOpen = document.getElementById('usbStaffCard').style.display !== 'none';
-    if (!anyModal && !staffOpen && currentMode==='usb') {
+    if (!anyModal && !staffOpen) {
       var pg = document.getElementById('page-scan');
       if (pg && pg.classList.contains('active')) focusUsbInput();
     }
@@ -513,35 +650,16 @@ function onUsbBlur() {
 document.addEventListener('DOMContentLoaded', function() {
   var el = document.getElementById('usbInput');
   if (!el) return;
-
-  // compositionstart：輸入法開始組字（確定是中文輸入法啟動）
   el.addEventListener('compositionstart', function() {
-    clearUsbTimer();
-    hideAutoBar();
-    el.value = '';
-    showImeWarning();
+    clearUsbTimer(); hideAutoBar(); el.value = ''; showImeWarning();
   });
-
-  // compositionend：輸入法結束組字，清除組字內容
-  el.addEventListener('compositionend', function() {
-    el.value = '';
-  });
-
-  // input：一般輸入偵測
+  el.addEventListener('compositionend', function() { el.value = ''; });
   el.addEventListener('input', function() {
     var val = this.value;
-
-    // 偵測中文/全形字元
     var hasChinese = /[\u4e00-\u9fff\u3400-\u4dbf\uff00-\uffef\u3000-\u303f\u2e80-\u2eff]/.test(val);
     if (hasChinese) {
-      el.value = '';
-      clearUsbTimer();
-      hideAutoBar();
-      showImeWarning();
-      return;
+      el.value = ''; clearUsbTimer(); hideAutoBar(); showImeWarning(); return;
     }
-
-    // 正常條碼輸入
     hideImeWarning();
     var trimmed = val.trim();
     if (!trimmed) { clearUsbTimer(); return; }
@@ -564,7 +682,7 @@ function hideImeWarning() {
 }
 function triggerUsbNow() {
   clearUsbTimer(); hideAutoBar();
-  if (!currentStaff) { showStatus('⚠️ 請先完成步驟 0 登錄員工','error'); return; }
+  if (!currentStaff) { showStatus('⚠️ 請先登錄員工識別碼','error'); return; }
   var val = document.getElementById('usbInput').value.trim();
   if (!val) return;
   document.getElementById('usbInput').value = '';
@@ -611,113 +729,6 @@ function usbStaffConfirm() {
 }
 
 // ============================================================
-// 相機 Modal（v9 原版 decodeFromConstraints，最穩定）
-// ============================================================
-function openCamModal(purpose) {
-  if (!currentStaff && purpose==='scan') {
-    showStatus('⚠️ 請先完成步驟 0 登錄員工','error'); return;
-  }
-  camPurpose  = purpose;
-  camDone     = false;  // ★ 每次開相機重置旗標
-  camScanActive = true;
-
-  document.getElementById('camModalTitle').textContent = purpose==='staff'?'👤 掃描員工識別證':'📷 掃描面單條碼';
-  document.getElementById('camInput').value = '';
-  document.getElementById('cam-msg').textContent = '正在啟動相機...';
-  document.getElementById('camWrap').style.display = 'block';
-  document.getElementById('camModal').style.display = 'flex';
-
-  // ★ 每次開相機都重新建立 ZXing reader，加延遲確保完全重置
-  zxingReader  = null;
-  zxingReader2 = null;
-  setTimeout(function(){
-    initZXing();
-    startZXingScan(purpose);
-  }, 300);
-}
-
-function closeCamModal() {
-  camScanActive = false;
-  camDone = true;
-  // 先停止 reader
-  if (zxingReader)  { try { zxingReader.reset();  } catch(e){} zxingReader  = null; }
-  if (zxingReader2) { try { zxingReader2.reset(); } catch(e){} zxingReader2 = null; }
-  // 再停止 stream
-  if (camStream) {
-    camStream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} });
-    camStream = null;
-  }
-  var v = document.getElementById('camVideo');
-  try { v.pause(); v.srcObject = null; v.load(); } catch(e){}
-  document.getElementById('camModal').style.display = 'none';
-  setTimeout(function(){ focusUsbInput(); }, 300);
-}
-
-function camConfirm() {
-  var val = document.getElementById('camInput').value.trim();
-  if (!val) { showStatus('⚠️ 請輸入條碼','error'); return; }
-  var p = camPurpose; closeCamModal();
-  if (p==='staff') { loginStaff(val); } else { smartScan(val); }
-}
-
-function startZXingScan(purpose) {
-  if (!zxingReader) {
-    document.getElementById('cam-msg').textContent = '掃描引擎載入失敗，請手動輸入';
-    return;
-  }
-
-  var video = document.getElementById('camVideo');
-  var retryCount = 0;
-  var MAX_RETRY = 3;
-
-  function tryDecode() {
-    if (!camScanActive || camDone) return;
-
-    // 每次重試都重新建立 reader
-    zxingReader = null;
-    initZXing();
-    if (!zxingReader) return;
-
-    zxingReader.decodeFromConstraints(
-      { audio:false, video:{ facingMode:'environment', width:{ideal:640}, height:{ideal:480} } },
-      video,
-      function(result, err) {
-        if (!camScanActive || camDone) return;
-        if (result && result.getText()) {
-          camDone = true;
-          var code = result.getText().trim();
-          if (video.srcObject) camStream = video.srcObject;
-          var p = purpose;
-          closeCamModal();
-          if (p==='staff') { loginStaff(code); } else { smartScan(code); }
-        }
-        if (!camDone && video.srcObject) {
-          camStream = video.srcObject;
-          document.getElementById('cam-msg').textContent = '對準一維條碼掃描（不讀QR）';
-        }
-      }
-    ).catch(function() {
-      // 失敗自動重試，最多重試 MAX_RETRY 次
-      retryCount++;
-      if (retryCount <= MAX_RETRY && camScanActive && !camDone) {
-        document.getElementById('cam-msg').textContent = '相機啟動中，請稍候... ('+retryCount+'/'+MAX_RETRY+')';
-        setTimeout(tryDecode, 1000);
-      } else {
-        // 重試全部失敗，顯示提示但保持 Modal 開啟
-        document.getElementById('cam-msg').textContent = '相機無法啟動，請用下方手動輸入';
-      }
-    });
-  }
-
-  tryDecode();
-
-  setTimeout(function(){
-    if (camScanActive && !camDone && video.srcObject)
-      document.getElementById('cam-msg').textContent = '對準一維條碼掃描（不讀QR）';
-  }, 2000);
-}
-
-// ============================================================
 // 智慧掃描
 // ============================================================
 function smartScan(code) {
@@ -735,11 +746,11 @@ function smartScan(code) {
     if (existing && existing.status === 'in_progress') {
       currentSession = existing;
       showStatus('📦 恢復包裝中：'+code,'active');
-      setHint('⏳ 包裝中：'+code+'　再掃同條碼（≥30秒）→ 完成');
+      setHint('⏳ 包裝中：'+code+'　再掃同條碼（≥20秒）→ 完成');
       return;
     }
     startPkg(code);
-    setHint('⏳ 包裝中：'+code+'　再掃同條碼（≥30秒）→ 完成');
+    setHint('⏳ 包裝中：'+code+'　再掃同條碼（≥20秒）→ 完成');
     return;
   }
 
@@ -750,7 +761,6 @@ function smartScan(code) {
     } else {
       finishPkg(code);
       setHint('✅ 完成！可繼續掃下一件');
-      // 停留在掃描頁，USB模式重新focus輸入框，等待下一件
       setTimeout(function(){ focusUsbInput(); }, 300);
     }
     return;
@@ -760,8 +770,8 @@ function smartScan(code) {
 }
 
 function setHint(msg) {
-  var h1=document.getElementById('camHint'), h2=document.getElementById('usbHint');
-  if(h1) h1.textContent=msg; if(h2) h2.textContent=msg;
+  var h2=document.getElementById('usbHint');
+  if(h2) h2.textContent=msg;
 }
 
 function startPkg(no) {
@@ -773,7 +783,7 @@ function startPkg(no) {
     currentSession.firebaseKey = r.key; r.set(currentSession);
   } else {
     allRecords.unshift({id:now,trackingNo:no,staff:currentStaff,startTime:now,status:'in_progress'});
-    renderRecords(); updateStats();
+    renderRecords(); updateStats(); renderLeaderboard();
   }
 }
 
@@ -791,51 +801,42 @@ function finishPkg(no) {
         allRecords[i]=JSON.parse(JSON.stringify(currentSession)); break;
       }
     }
-    renderRecords(); updateStats();
+    renderRecords(); updateStats(); renderLeaderboard();
   }
   currentSession = null;
 }
 
 // ============================================================
-// 緊急解除功能
+// 緊急解除
 // ============================================================
-
-// 重新掃描：取消此件並清除，游標跳到覆蓋輸入框等待重新輸入
 function rescanPkg() {
   if (!currentSession) return;
   var no = currentSession.trackingNo;
-  // 從資料庫刪除
   if (dbReady && currentSession.firebaseKey) {
     db.ref('packages/'+currentSession.firebaseKey).remove();
   } else {
     allRecords = allRecords.filter(function(r){
       return !(r.trackingNo===no && r.status==='in_progress');
     });
-    renderRecords(); updateStats();
+    renderRecords(); updateStats(); renderLeaderboard();
   }
   currentSession = null;
   showStatus('🔄 已取消：'+no+'，請重新掃描','staff');
   setHint('第一次掃 → 開始計時 ／ 同條碼再掃（≥20秒）→ 完成');
-  // 清除覆蓋輸入框並 focus，等待重新輸入
   var ov = document.getElementById('overrideInput');
   if (ov) { ov.value = ''; setTimeout(function(){ ov.focus(); }, 200); }
-  // USB模式也 focus 回輸入框
   setTimeout(function(){ focusUsbInput(); }, 300);
 }
 
-// 覆蓋條碼：用正確條碼取代目前卡住的條碼，繼續計時
 function overridePkg() {
   if (!currentSession) return;
   var newCode = document.getElementById('overrideInput').value.trim();
   if (!newCode) { showStatus('⚠️ 請輸入正確條碼','error'); return; }
   var oldKey = currentSession.firebaseKey;
   var oldNo  = currentSession.trackingNo;
-  // 刪除舊記錄
   if (dbReady && oldKey) { db.ref('packages/'+oldKey).remove(); }
-  // 用新條碼重新開始（保留原始開始時間）
   var oldStart = currentSession.startTime;
   currentSession = null;
-  // 建立新記錄，保留原本開始時間
   var newSession = { trackingNo:newCode, staff:currentStaff, startTime:oldStart, status:'in_progress' };
   currentSession = newSession;
   if (dbReady) {
@@ -846,11 +847,11 @@ function overridePkg() {
       return !(r.trackingNo===oldNo && r.status==='in_progress');
     });
     allRecords.unshift({ id:Date.now(), trackingNo:newCode, staff:currentStaff, startTime:oldStart, status:'in_progress' });
-    renderRecords(); updateStats();
+    renderRecords(); updateStats(); renderLeaderboard();
   }
   document.getElementById('overrideInput').value = '';
   showStatus('✏️ 條碼已覆蓋為：'+newCode,'staff');
-  setHint('⏳ 包裝中：'+newCode+'　再掃同條碼（≥30秒）→ 完成');
+  setHint('⏳ 包裝中：'+newCode+'　再掃同條碼（≥20秒）→ 完成');
 }
 
 // ============================================================
@@ -872,45 +873,50 @@ function showDelStep(n) {
   document.querySelectorAll('.delete-step').forEach(function(el){ el.classList.remove('active'); });
   document.getElementById('delStep'+n).classList.add('active');
 }
-function deleteStep1() {
+async function deleteStep1() {
   var pw = document.getElementById('deletePassInput').value;
   var err = document.getElementById('delPassErr');
-  if (pw.length !== 9) { err.textContent='⚠️ 密碼需為 9 位數，目前輸入 '+pw.length+' 位'; return; }
-  if (pw !== '123456789') { err.textContent='❌ 密碼錯誤，請重新輸入'; document.getElementById('deletePassInput').value=''; return; }
+  if (!pw) { err.textContent='⚠️ 請輸入管理員密碼'; return; }
+  var h = await sha256(pw);
+  if (h !== ADMIN_HASH) {
+    err.textContent='❌ 密碼錯誤，請重新輸入';
+    document.getElementById('deletePassInput').value='';
+    return;
+  }
   err.textContent=''; showDelStep(2);
 }
 function doDelete() {
   closeDeleteModal();
   if (dbReady) {
     db.ref('packages').remove().then(function(){
-      allRecords=[]; currentSession=null; renderRecords(); updateStats();
+      allRecords=[]; currentSession=null;
+      renderRecords(); updateStats(); renderLeaderboard();
       showStatus('🗑️ 所有資料已清除','success');
     }).catch(function(){ showStatus('❌ 刪除失敗，請檢查網路','error'); });
   } else {
-    allRecords=[]; currentSession=null; renderRecords(); updateStats();
+    allRecords=[]; currentSession=null;
+    renderRecords(); updateStats(); renderLeaderboard();
     showStatus('🗑️ 所有資料已清除（本地）','success');
   }
 }
 
 // ============================================================
-// UI
+// UI 與顯示
 // ============================================================
 function updateStaffUI() {
   var s = currentStaff;
-  // 右上角永遠顯示
   document.getElementById('staffBadge').style.display = 'flex';
   document.getElementById('staffBadgeText').textContent = s || '點此登錄';
   document.getElementById('staffBadgeHint').textContent = s ? '換人' : '登錄';
   document.getElementById('settingsStaff').textContent = s || '未登錄';
   if(s) document.getElementById('usbStaffCard').style.display = 'none';
+  else  document.getElementById('usbStaffCard').style.display = 'block';
 }
 
 function showStatus(msg, type) {
-  // 頂部小提示
   var el = document.getElementById('statusBar');
   el.textContent=msg; el.className='status-bar '+type; el.style.display='block';
   if(type!=='active') setTimeout(function(){ el.style.display='none'; },5000);
-  // 掃描區放大提示
   var ss = document.getElementById('scanStatus');
   if (ss) {
     ss.textContent=msg; ss.className='scan-status '+type; ss.style.display='block';
@@ -918,21 +924,54 @@ function showStatus(msg, type) {
   }
 }
 
+// ============================================================
+// 時間範圍篩選
+// ============================================================
+function getRangeStart(range) {
+  var now = new Date();
+  if (range === 'today') {
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  }
+  if (range === 'week') {
+    var day = now.getDay() || 7; // 週日當作 7
+    var monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (day - 1));
+    return monday.getTime();
+  }
+  if (range === 'month') {
+    return new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+  }
+  return 0; // all
+}
+
+function filterByRange(records, range) {
+  if (range === 'all') return records.slice();
+  var start = getRangeStart(range);
+  return records.filter(function(r){ return r.startTime && r.startTime >= start; });
+}
+
+// ============================================================
+// 記錄列表
+// ============================================================
 function renderRecords() {
   var list=document.getElementById('recordList');
+  if (!list) return;
   var search=document.getElementById('searchInput').value.toLowerCase();
   var staffF=document.getElementById('staffFilter').value.toLowerCase();
-  var f=allRecords.filter(function(r){
+  var range =document.getElementById('recordRange').value;
+  var f = filterByRange(allRecords, range).filter(function(r){
     if(search&&(r.trackingNo||'').toLowerCase().indexOf(search)<0) return false;
     if(staffF&&(r.staff||'').toLowerCase().indexOf(staffF)<0) return false;
     return true;
   });
-  if(!f.length){ list.innerHTML='<div class="empty-state"><div class="empty-icon">📋</div><p>尚無包裝記錄</p></div>'; return; }
+  if(!f.length){ list.innerHTML='<div class="empty-state"><div class="empty-icon">📋</div><p>無符合條件的記錄</p></div>'; return; }
   var html='';
   f.forEach(function(r){
     var s=r.startTime?new Date(r.startTime):null, e=r.endTime?new Date(r.endTime):null;
     var sc=r.status==='done'?'done':'active', sl=r.status==='done'?'✅ 完成':'⏳ 進行中';
-    html+='<div class="record-card '+sc+'"><div class="record-header"><span class="tracking-no">'+(r.trackingNo||'-')+'</span><span class="record-status '+sc+'">'+sl+'</span></div>';
+    // 刪除按鈕 — 用 firebaseKey(雲端) 或 id(本地) 當識別
+    var delKey = r.firebaseKey || r.id || '';
+    var delBtn = '<button class="record-del-btn" onclick="deleteOneRecord(\''+String(delKey).replace(/'/g,"\\'")+'\',\''+String(r.trackingNo||'').replace(/'/g,"\\'")+'\')" title="刪除此筆">🗑</button>';
+    html+='<div class="record-card '+sc+'"><div class="record-header"><span class="tracking-no">'+(r.trackingNo||'-')+'</span><span class="record-status '+sc+'">'+sl+'</span>'+delBtn+'</div>';
     if(r.staff) html+='<div class="record-staff">👤 '+r.staff+'</div>';
     html+='<div class="record-times"><div class="time-row"><span class="time-label">▶ 開始</span><span class="time-value">'+(s?fmtDate(s):'-')+'</span></div>';
     html+='<div class="time-row"><span class="time-label">⏹ 結束</span><span class="time-value">'+(e?fmtDate(e):'-')+'</span></div>';
@@ -942,6 +981,182 @@ function renderRecords() {
   list.innerHTML=html;
 }
 
+// ============================================================
+// 單筆刪除(方便派:確認框 → 直接真刪)
+// ============================================================
+function deleteOneRecord(key, trackingNo) {
+  if (!key) { showStatus('⚠️ 此筆無法定位，請重新整理','error'); return; }
+  var msg = '確定要刪除這筆記錄嗎？\n\n物流編號：' + (trackingNo || '(無)') + '\n\n⚠️ 此操作無法復原';
+  if (!confirm(msg)) return;
+
+  // 如果剛好正在包裝這一筆,清掉 currentSession
+  if (currentSession && (currentSession.firebaseKey === key || currentSession.id === key)) {
+    currentSession = null;
+  }
+
+  if (dbReady) {
+    db.ref('packages/'+key).remove().then(function(){
+      showStatus('🗑️ 已刪除：' + (trackingNo || ''), 'success');
+    }).catch(function(){
+      showStatus('❌ 刪除失敗，請檢查網路','error');
+    });
+  } else {
+    allRecords = allRecords.filter(function(r){
+      return String(r.id) !== String(key) && r.firebaseKey !== key;
+    });
+    renderRecords(); updateStats(); renderLeaderboard();
+    showStatus('🗑️ 已刪除：' + (trackingNo || ''), 'success');
+  }
+}
+
+// ============================================================
+// CSV 匯出
+// ============================================================
+function csvEscape(s) {
+  if (s == null) return '';
+  s = String(s);
+  if (s.indexOf(',') >= 0 || s.indexOf('"') >= 0 || s.indexOf('\n') >= 0) {
+    return '"' + s.replace(/"/g,'""') + '"';
+  }
+  return s;
+}
+
+function exportCSV() {
+  var range = document.getElementById('recordRange').value;
+  var search=document.getElementById('searchInput').value.toLowerCase();
+  var staffF=document.getElementById('staffFilter').value.toLowerCase();
+  var f = filterByRange(allRecords, range).filter(function(r){
+    if(search&&(r.trackingNo||'').toLowerCase().indexOf(search)<0) return false;
+    if(staffF&&(r.staff||'').toLowerCase().indexOf(staffF)<0) return false;
+    return true;
+  });
+  if (!f.length) { showStatus('⚠️ 沒有可匯出的記錄','error'); return; }
+
+  var headers = ['物流編號','包裝人員','日期','開始時間','結束時間','耗時(秒)','耗時(易讀)','狀態'];
+  var rows = [headers.map(csvEscape).join(',')];
+
+  // 依時間正序匯出
+  var sorted = f.slice().sort(function(a,b){ return (a.startTime||0)-(b.startTime||0); });
+  sorted.forEach(function(r){
+    var s = r.startTime ? new Date(r.startTime) : null;
+    var e = r.endTime ? new Date(r.endTime) : null;
+    var dateStr = s ? (s.getFullYear()+'-'+pad(s.getMonth()+1)+'-'+pad(s.getDate())) : '';
+    var startStr = s ? (pad(s.getHours())+':'+pad(s.getMinutes())+':'+pad(s.getSeconds())) : '';
+    var endStr   = e ? (pad(e.getHours())+':'+pad(e.getMinutes())+':'+pad(e.getSeconds())) : '';
+    var statusStr = r.status==='done'?'已完成':'進行中';
+    var row = [
+      r.trackingNo||'',
+      r.staff||'',
+      dateStr,
+      startStr,
+      endStr,
+      r.duration||'',
+      r.duration?fmtTime(r.duration):'',
+      statusStr
+    ];
+    rows.push(row.map(csvEscape).join(','));
+  });
+
+  // BOM 讓 Excel 正確顯示中文
+  var csv = '\ufeff' + rows.join('\r\n');
+  var blob = new Blob([csv], { type:'text/csv;charset=utf-8;' });
+  var url = URL.createObjectURL(blob);
+  var now = new Date();
+  var fname = 'packaging_records_' +
+    now.getFullYear() + pad(now.getMonth()+1) + pad(now.getDate()) + '_' +
+    pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getSeconds()) + '.csv';
+  var a = document.createElement('a');
+  a.href = url; a.download = fname;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  showStatus('✅ 已匯出 '+f.length+' 筆記錄','success');
+}
+
+// ============================================================
+// 排行榜
+// ============================================================
+function renderLeaderboard() {
+  var list = document.getElementById('leaderboardList');
+  var summary = document.getElementById('lbSummary');
+  if (!list) return;
+
+  var range = document.getElementById('lbRange').value;
+  var sortBy = document.getElementById('lbSort').value;
+
+  // 只統計已完成的記錄
+  var done = filterByRange(allRecords, range).filter(function(r){
+    return r.status==='done' && r.duration && r.staff;
+  });
+
+  if (!done.length) {
+    summary.style.display = 'none';
+    list.innerHTML = '<div class="empty-state"><div class="empty-icon">📊</div><p>此期間尚無已完成的包裝記錄</p></div>';
+    return;
+  }
+
+  // 按員工分組
+  var groups = {};
+  done.forEach(function(r){
+    if (!groups[r.staff]) groups[r.staff] = { staff:r.staff, records:[] };
+    groups[r.staff].records.push(r);
+  });
+
+  // 計算每位員工的統計
+  var stats = Object.keys(groups).map(function(k){
+    var g = groups[k];
+    var total = g.records.reduce(function(a,r){ return a+r.duration; }, 0);
+    var avg = Math.round(total / g.records.length);
+    var fastest = Math.min.apply(null, g.records.map(function(r){ return r.duration; }));
+    var slowest = Math.max.apply(null, g.records.map(function(r){ return r.duration; }));
+    return {
+      staff: g.staff,
+      count: g.records.length,
+      avg: avg,
+      fastest: fastest,
+      slowest: slowest
+    };
+  });
+
+  // 排序
+  if (sortBy === 'count') {
+    stats.sort(function(a,b){ return b.count - a.count; });
+  } else if (sortBy === 'best') {
+    stats.sort(function(a,b){ return a.fastest - b.fastest; });
+  } else {
+    // avg：由快到慢
+    stats.sort(function(a,b){ return a.avg - b.avg; });
+  }
+
+  // 摘要
+  summary.style.display = 'grid';
+  document.getElementById('lbTotalStaff').textContent = stats.length;
+  document.getElementById('lbTotalCount').textContent = done.length;
+
+  // 渲染卡片
+  var html = '';
+  stats.forEach(function(s, idx){
+    var rank = idx + 1;
+    var rankClass = rank<=3 ? 'rank-'+rank : '';
+    var medal = rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':'#'+rank;
+    html += '<div class="lb-card '+rankClass+'">' +
+            '<div class="lb-rank">'+medal+'</div>' +
+            '<div class="lb-info">' +
+              '<div class="lb-name">👤 '+s.staff+'</div>' +
+              '<div class="lb-stats">' +
+                '<div class="lb-stat-item"><span class="lb-stat-lbl">件數</span><span class="lb-stat-val accent">'+s.count+'</span></div>' +
+                '<div class="lb-stat-item"><span class="lb-stat-lbl">平均</span><span class="lb-stat-val">'+fmtTime(s.avg)+'</span></div>' +
+                '<div class="lb-stat-item"><span class="lb-stat-lbl">最快</span><span class="lb-stat-val accent">'+fmtTime(s.fastest)+'</span></div>' +
+              '</div>' +
+            '</div>' +
+            '</div>';
+  });
+  list.innerHTML = html;
+}
+
+// ============================================================
+// 統計
+// ============================================================
 function updateStats() {
   var today=new Date().toDateString(),tR=[],dR=[],iP=[],dA=[];
   allRecords.forEach(function(r){
@@ -964,15 +1179,19 @@ function updateStats() {
   }
 }
 
+function pad(n){ return n<10?'0'+n:''+n; }
 function fmtDate(d){
-  var p=function(n){return n<10?'0'+n:''+n;};
-  return (d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+  return (d.getMonth()+1)+'/'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
 }
 function fmtTime(s){ return s<60?s+'秒':Math.floor(s/60)+'分'+(s%60)+'秒'; }
 
-setInterval(function(){ document.getElementById('currentTime').textContent=new Date().toLocaleTimeString('zh-TW'); },1000);
+setInterval(function(){
+  var el = document.getElementById('currentTime');
+  if (el) el.textContent=new Date().toLocaleTimeString('zh-TW');
+},1000);
 setInterval(function(){
   var s=currentSession, card=document.getElementById('curCard');
+  if (!card) return;
   if(s&&s.status==='in_progress'){
     card.style.display='block';
     document.getElementById('curNo').textContent=s.trackingNo;
@@ -980,6 +1199,11 @@ setInterval(function(){
     document.getElementById('curTime').textContent='開始：'+fmtDate(new Date(s.startTime))+'　已過：'+fmtTime(e);
   } else { card.style.display='none'; }
 },1000);
+
+// ============================================================
+// 啟動
+// ============================================================
+checkLoginState();
 </script>
 </body>
 </html>
