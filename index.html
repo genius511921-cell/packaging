@@ -30,9 +30,12 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
 .gate-hint{font-size:10px;color:var(--text2);margin-top:18px;line-height:1.7;}
 
 .app-header{background:linear-gradient(135deg,#161a22,#1a2035);padding:14px 14px 11px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:10px;}
-.app-title{font-size:15px;font-weight:900;color:var(--text);display:flex;align-items:center;gap:7px;white-space:nowrap;}
+.app-title{font-size:14px;font-weight:900;color:var(--text);display:flex;align-items:center;gap:6px;white-space:nowrap;}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:pulse 2s infinite;flex-shrink:0;}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.8);}}
+.role-badge{font-size:10px;font-weight:700;padding:4px 8px;border-radius:20px;white-space:nowrap;letter-spacing:.5px;}
+.role-badge.admin{background:linear-gradient(135deg,rgba(255,215,0,.18),rgba(255,170,0,.18));color:var(--gold);border:1px solid rgba(255,215,0,.4);}
+.role-badge.staff{background:rgba(0,136,255,.12);color:var(--accent2);border:1px solid rgba(0,136,255,.35);}
 .staff-badge{display:flex;align-items:center;gap:5px;background:rgba(192,132,252,.12);border:1px solid rgba(192,132,252,.35);border-radius:20px;padding:5px 10px 5px 8px;touch-action:manipulation;cursor:pointer;flex-shrink:0;max-width:160px;}
 .staff-badge-text{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .staff-badge-hint{font-size:10px;color:var(--text2);}
@@ -194,7 +197,7 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
     <div class="gate-err" id="loginErr"></div>
     <div class="gate-hint">
       首次使用請洽系統管理員索取密碼<br>
-      預設密碼：<span style="color:var(--accent3)">pkg2026</span>（請立即變更）
+      員工密碼進入「員工模式」、主管密碼進入「主管模式」
     </div>
   </div>
 </div>
@@ -206,11 +209,14 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
 
 <div class="app-header">
   <div class="app-title"><div class="dot"></div>出貨包裝管理系統</div>
-  <button class="staff-badge" id="staffBadge" onclick="openStaffModal()">
-    <span>👤</span>
-    <span class="staff-badge-text" id="staffBadgeText">點此登錄</span>
-    <span class="staff-badge-hint" id="staffBadgeHint">登錄</span>
-  </button>
+  <div style="display:flex;align-items:center;gap:6px;">
+    <span class="role-badge" id="roleBadge">👤 員工</span>
+    <button class="staff-badge" id="staffBadge" onclick="openStaffModal()">
+      <span>👤</span>
+      <span class="staff-badge-text" id="staffBadgeText">點此登錄</span>
+      <span class="staff-badge-hint" id="staffBadgeHint">登錄</span>
+    </button>
+  </div>
 </div>
 <div id="statusBar" class="status-bar"></div>
 
@@ -345,7 +351,8 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
   <div class="settings-card">
     <div class="settings-title">ℹ️ 系統資訊</div>
     <div style="font-size:12px;color:var(--text2);line-height:2.4">
-      <div>版本：v14.1.0（單筆刪除）</div>
+      <div>版本：v14.2.0（主管/員工權限分離）</div>
+      <div>登入身分：<span id="settingsRole" style="color:var(--accent2)">－</span></div>
       <div>Firebase：<span id="fbStatus" style="color:var(--accent)">檢查中...</span></div>
       <div>目前人員：<span id="settingsStaff" style="color:var(--accent3)">未登錄</span></div>
       <div>目前時間：<span id="currentTime">-</span></div>
@@ -354,7 +361,7 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
     <button class="btn btn-gray" onclick="doLogout()">🔒 登出系統</button>
   </div>
 
-  <div class="settings-card">
+  <div class="settings-card admin-only">
     <div class="settings-title">🔑 變更密碼工具</div>
     <div style="font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:12px">
       輸入新密碼後產生 hash 字串，<strong style="color:var(--warn)">用記事本打開 HTML 把對應的 LOGIN_HASH 或 ADMIN_HASH 換掉</strong>，存檔後重新部署。
@@ -369,14 +376,14 @@ button{touch-action:manipulation;cursor:pointer;-webkit-appearance:none;appearan
     </div>
   </div>
 
-  <div class="firebase-note">
+  <div class="firebase-note admin-only">
     <strong>⚠️ 安全提醒</strong><br><br>
     1. <strong>立即變更預設密碼</strong>（pkg2026 / admin2026）<br>
     2. GitHub repo 強烈建議設為 <strong>Private</strong><br>
     3. Firebase Realtime Database 規則建議設為「需要驗證」
   </div>
 
-  <div class="danger-zone">
+  <div class="danger-zone admin-only">
     <div class="danger-title">⚠️ 危險操作</div>
     <div style="font-size:12px;color:var(--text2);margin-bottom:12px;line-height:1.7">
       刪除後台所有包裝記錄，無法復原。<br>需輸入管理員密碼才可執行。
@@ -479,8 +486,17 @@ async function doLogin() {
   var err = document.getElementById('loginErr');
   if (!pw) { err.textContent = '⚠️ 請輸入密碼'; return; }
   var h = await sha256(pw);
-  if (h === LOGIN_HASH) {
+  if (h === ADMIN_HASH) {
+    // 主管登入
     localStorage.setItem('pkgtrk_auth', h);
+    localStorage.setItem('pkgtrk_role', 'admin');
+    currentRole = 'admin';
+    showMainApp();
+  } else if (h === LOGIN_HASH) {
+    // 員工登入
+    localStorage.setItem('pkgtrk_auth', h);
+    localStorage.setItem('pkgtrk_role', 'staff');
+    currentRole = 'staff';
     showMainApp();
   } else {
     err.textContent = '❌ 密碼錯誤';
@@ -490,6 +506,8 @@ async function doLogin() {
 
 function doLogout() {
   localStorage.removeItem('pkgtrk_auth');
+  localStorage.removeItem('pkgtrk_role');
+  currentRole = null;
   document.getElementById('mainApp').style.display = 'none';
   document.getElementById('loginGate').style.display = 'flex';
   document.getElementById('loginPass').value = '';
@@ -501,17 +519,41 @@ function showMainApp() {
   document.getElementById('loginGate').style.display = 'none';
   document.getElementById('mainApp').style.display = 'block';
   document.getElementById('loginErr').textContent = '';
+  applyRoleUI();
   initAfterLogin();
 }
 
 async function checkLoginState() {
   var stored = localStorage.getItem('pkgtrk_auth');
-  if (stored && stored === LOGIN_HASH) {
+  var role   = localStorage.getItem('pkgtrk_role');
+  if (stored && (stored === LOGIN_HASH || stored === ADMIN_HASH) && role) {
+    currentRole = role;
     showMainApp();
   } else {
     document.getElementById('loginGate').style.display = 'flex';
     setTimeout(function(){ document.getElementById('loginPass').focus(); }, 200);
   }
+}
+
+// 根據身分顯示/隱藏 UI 元素
+function applyRoleUI() {
+  var isAdmin = (currentRole === 'admin');
+  // 右上角身分徽章
+  var el = document.getElementById('roleBadge');
+  if (el) {
+    el.textContent = isAdmin ? '👑 主管' : '👤 員工';
+    el.className = 'role-badge ' + (isAdmin ? 'admin' : 'staff');
+  }
+  // 設定頁的身分文字
+  var sr = document.getElementById('settingsRole');
+  if (sr) {
+    sr.textContent = isAdmin ? '👑 主管模式' : '👤 員工模式';
+    sr.style.color = isAdmin ? 'var(--gold)' : 'var(--accent2)';
+  }
+  // 主管專屬區塊
+  document.querySelectorAll('.admin-only').forEach(function(n){
+    n.style.display = isAdmin ? '' : 'none';
+  });
 }
 
 // ============================================================
@@ -544,6 +586,7 @@ function copyPwHash() {
 // ============================================================
 // 全域狀態（登入後才初始化）
 // ============================================================
+var currentRole     = null;  // 'admin' | 'staff'
 var currentStaff    = null;
 var currentSession  = null;
 var allRecords      = [];
@@ -965,12 +1008,16 @@ function renderRecords() {
   });
   if(!f.length){ list.innerHTML='<div class="empty-state"><div class="empty-icon">📋</div><p>無符合條件的記錄</p></div>'; return; }
   var html='';
+  var isAdmin = (currentRole === 'admin');
   f.forEach(function(r){
     var s=r.startTime?new Date(r.startTime):null, e=r.endTime?new Date(r.endTime):null;
     var sc=r.status==='done'?'done':'active', sl=r.status==='done'?'✅ 完成':'⏳ 進行中';
-    // 刪除按鈕 — 用 firebaseKey(雲端) 或 id(本地) 當識別
-    var delKey = r.firebaseKey || r.id || '';
-    var delBtn = '<button class="record-del-btn" onclick="deleteOneRecord(\''+String(delKey).replace(/'/g,"\\'")+'\',\''+String(r.trackingNo||'').replace(/'/g,"\\'")+'\')" title="刪除此筆">🗑</button>';
+    // 刪除按鈕 — 主管才顯示;員工身分隱藏(避免畫面有他用不到的按鈕)
+    var delBtn = '';
+    if (isAdmin) {
+      var delKey = r.firebaseKey || r.id || '';
+      delBtn = '<button class="record-del-btn" onclick="deleteOneRecord(\''+String(delKey).replace(/'/g,"\\'")+'\',\''+String(r.trackingNo||'').replace(/'/g,"\\'")+'\')" title="刪除此筆">🗑</button>';
+    }
     html+='<div class="record-card '+sc+'"><div class="record-header"><span class="tracking-no">'+(r.trackingNo||'-')+'</span><span class="record-status '+sc+'">'+sl+'</span>'+delBtn+'</div>';
     if(r.staff) html+='<div class="record-staff">👤 '+r.staff+'</div>';
     html+='<div class="record-times"><div class="time-row"><span class="time-label">▶ 開始</span><span class="time-value">'+(s?fmtDate(s):'-')+'</span></div>';
@@ -982,10 +1029,23 @@ function renderRecords() {
 }
 
 // ============================================================
-// 單筆刪除(方便派:確認框 → 直接真刪)
+// 單筆刪除(主管權限)
 // ============================================================
-function deleteOneRecord(key, trackingNo) {
+async function deleteOneRecord(key, trackingNo) {
   if (!key) { showStatus('⚠️ 此筆無法定位，請重新整理','error'); return; }
+
+  // 員工身分要先輸入主管密碼
+  if (currentRole !== 'admin') {
+    var pw = prompt('🔒 此操作需要主管密碼\n\n請輸入主管密碼：');
+    if (pw === null) return;  // 使用者按取消
+    if (!pw) { showStatus('⚠️ 未輸入密碼，已取消','error'); return; }
+    var h = await sha256(pw);
+    if (h !== ADMIN_HASH) {
+      showStatus('❌ 主管密碼錯誤，無法刪除','error');
+      return;
+    }
+  }
+
   var msg = '確定要刪除這筆記錄嗎？\n\n物流編號：' + (trackingNo || '(無)') + '\n\n⚠️ 此操作無法復原';
   if (!confirm(msg)) return;
 
